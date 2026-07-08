@@ -18,6 +18,27 @@ def lire_texte():
         ])
 
 def ouvrir_txt():
+    pass
+import tkinter as tk
+from tkinter import filedialog, messagebox
+from tkinter.scrolledtext import ScrolledText
+from docx import Document
+import subprocess
+
+# ---------------- Fonctions ----------------
+
+def lire_texte():
+    texte = zone.get("1.0", tk.END).strip()
+
+    if texte:
+        subprocess.run([
+            "espeak-ng",
+            "-v",
+            "fr-fr",
+            texte
+        ])
+
+def ouvrir_txt():
     fichier = filedialog.askopenfilename(
         filetypes=[("Fichiers texte", "*.txt")]
     )
@@ -63,8 +84,8 @@ def enregistrer():
 
     messagebox.showinfo("Information", "Document enregistré.")
 
-# ---------------- Interface ----------------
 
+# ---------------- Interface ----------------
 fenetre = tk.Tk()
 fenetre.title("Scanner Vocal")
 fenetre.geometry("900x600")
@@ -72,10 +93,29 @@ fenetre.geometry("900x600")
 barre = tk.Frame(fenetre)
 barre.pack(fill="x", padx=5, pady=5)
 
-tk.Button(barre, text="📂 Ouvrir Word", command=ouvrir_word).pack(side="left", padx=5)
-tk.Button(barre, text="📂 Ouvrir TXT", command=ouvrir_txt).pack(side="left", padx=5)
-tk.Button(barre, text="🔊 Lire", command=lire_texte).pack(side="left", padx=5)
-tk.Button(barre, text="💾 Enregistrer", command=enregistrer).pack(side="left", padx=5)
+tk.Button(
+    barre,
+    text="📂 Ouvrir Word",
+    command=ouvrir_word
+).pack(side="left", padx=5)
+
+tk.Button(
+    barre,
+    text="📂 Ouvrir TXT",
+    command=ouvrir_txt
+).pack(side="left", padx=5)
+
+tk.Button(
+    barre,
+    text="🔊 Lire",
+    command=lire_texte
+).pack(side="left", padx=5)
+
+tk.Button(
+    barre,
+    text="💾 Enregistrer",
+    command=enregistrer
+).pack(side="left", padx=5)
 
 zone = ScrolledText(fenetre, font=("Arial", 12))
 zone.pack(fill="both", expand=True, padx=10, pady=10)
